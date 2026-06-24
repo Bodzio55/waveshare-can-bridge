@@ -38,6 +38,41 @@ Responsibilities:
 - Validate frame/channel compatibility before transport.
 - Return structured errors via `DecodeResult` / `EncodeResult`.
 
+### `BridgeConfig` (configuration contract)
+
+Files:
+
+- `include/wsbridge/bridge_config.hpp`
+- `src/bridge_config.cpp`
+
+Responsibilities:
+
+- Represent runtime configuration independently from YAML parser.
+- Validate required fields before any channel startup.
+- Map config objects into `ChannelSessionConfig` consumed by orchestration.
+
+### `ConfigParser` (YAML adapter skeleton)
+
+Files:
+
+- `include/wsbridge/config_parser.hpp`
+- `src/config_parser.cpp`
+
+Responsibilities:
+
+- Read YAML text or file input and produce `BridgeConfig`.
+- Validate required top-level sections before mapping values.
+- Keep YAML-specific parsing isolated from orchestration and transport code.
+
+Current status:
+
+- Implemented with `yaml-cpp` for value mapping into `BridgeConfig`.
+- Parses and maps:
+  - `device.ip`, `device.reconnect`, `device.heartbeat`
+  - `channel1/2.interface`, `channel1/2.port` (or `tcp_port`)
+  - `channel1/2.standard`, `channel1/2.extended`, `channel1/2.mode`
+- Applies config validation after parsing.
+
 ### `TcpClient` (transport session)
 
 Files:
@@ -54,6 +89,7 @@ Responsibilities:
 
 Notes:
 
+- Implements blocking POSIX socket I/O (`connect`, `send_bytes`, `receive_bytes`, `disconnect`).
 - Reconnect strategy and heartbeat scheduling will be added later in this module.
 
 ### `Logger` (observability)
@@ -69,6 +105,46 @@ Responsibilities:
 - Timestamped log events with explicit severity.
 - Later integration target: journald sink.
 
+### `ChannelSession` (per-channel pipeline)
+
+Files:
+
+- `include/wsbridge/channel_session.hpp`
+- `src/channel_session.cpp`
+
+Responsibilities:
+
+- Own one channel pipeline (`CAN1/can0` or `CAN2/can1`).
+- Bind one `TcpClient` instance to one channel configuration.
+- Convert outbound `CanFrame` using `WsProtocol::encode`.
+- Convert inbound payload using `WsProtocol::decode`.
+- Keep per-channel lifecycle (`Stopped`, `Starting`, `Running`, `Error`).
+
+### `BridgeManager` (orchestration)
+
+Files:
+
+- `include/wsbridge/bridge_manager.hpp`
+- `src/bridge_manager.cpp`
+
+Responsibilities:
+
+- Own channel sessions and their startup/shutdown order.
+- Keep channels isolated so one channel failure does not crash the whole bridge.
+- Provide a central lookup for channel sessions by `CanChannel`.
+
+### `wsbridge` CLI (entrypoint)
+
+File:
+
+- `src/main.cpp`
+
+Responsibilities:
+
+- Parse command-line options (`--config`, `--help`).
+- Load YAML config via `ConfigParser`.
+- Print effective runtime configuration before bridge startup.
+
 ## Data Flow
 
 Outbound path:
@@ -78,6 +154,10 @@ Outbound path:
 Inbound path:
 
 `TcpClient::receive_bytes -> WsProtocol::decode -> CanFrame -> SocketCAN`
+
+Control path:
+
+`BridgeManager -> ChannelSession(1) + ChannelSession(2) -> TcpClient/WsProtocol`
 
 ## Channel Topology
 

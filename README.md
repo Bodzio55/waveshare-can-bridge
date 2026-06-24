@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # waveshare-can-bridge
 
 SocketCAN bridge for Waveshare 2-CH-CAN-TO-ETH.
@@ -27,6 +26,11 @@ The project starts from data contracts and module interfaces, not from applicati
 
 - Core frame model: `include/wsbridge/can_frame.hpp`
 - Architecture document: `docs/architecture.md`
+- Config contract: `include/wsbridge/bridge_config.hpp`
+- YAML parser skeleton: `include/wsbridge/config_parser.hpp`
+- Orchestration interfaces:
+  - `include/wsbridge/channel_session.hpp`
+  - `include/wsbridge/bridge_manager.hpp`
 
 ## Goals
 
@@ -74,6 +78,25 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
+Dependency: `yaml-cpp` (used by `ConfigParser`).
+
+## Run
+
+```bash
+./wsbridge --config config/example.yaml
+```
+
+CLI options:
+
+- `--config <path>` load YAML configuration file
+- `--help` show usage
+
+## Linux Environment
+
+Setup checklist for Linux build/runtime:
+
+- `docs/linux-setup.md`
+
 ## Repository Layout
 
 ```text
@@ -82,6 +105,7 @@ waveshare-can-bridge/
 ├── README.md
 ├── LICENSE
 ├── cmake/
+├── config/
 ├── docs/
 ├── include/wsbridge/
 ├── src/
@@ -90,6 +114,3 @@ waveshare-can-bridge/
 ├── scripts/
 └── systemd/
 ```
-=======
-# waveshare-can-bridge
->>>>>>> e640a0a0940cd83bbc20ada3d241f10f394a7d36

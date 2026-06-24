@@ -19,6 +19,14 @@ struct TcpEndpoint {
 
 class TcpClient {
 public:
+    TcpClient() = default;
+    ~TcpClient();
+
+    TcpClient(const TcpClient&) = delete;
+    TcpClient& operator=(const TcpClient&) = delete;
+    TcpClient(TcpClient&&) = delete;
+    TcpClient& operator=(TcpClient&&) = delete;
+
     bool connect(const TcpEndpoint& endpoint);
     void disconnect();
 
@@ -29,6 +37,7 @@ public:
     int receive_bytes(std::span<std::uint8_t> buffer);
 
 private:
+    int socket_fd_ {-1};
     TcpState state_ {TcpState::Disconnected};
     TcpEndpoint endpoint_ {};
 };

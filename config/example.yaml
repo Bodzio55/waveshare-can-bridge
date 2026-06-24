@@ -1,0 +1,16 @@
+device:
+  ip: 192.168.1.10
+  reconnect: 3
+  heartbeat: true
+
+channel1:
+  interface: can0
+  port: 8000
+  mode: extended
+  heartbeat: true
+
+channel2:
+  interface: can1
+  port: 8001
+  mode: standard
+  heartbeat: true
