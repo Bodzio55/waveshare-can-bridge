@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # waveshare-can-bridge
 
 SocketCAN bridge for Waveshare 2-CH-CAN-TO-ETH.
@@ -89,3 +90,6 @@ waveshare-can-bridge/
 ├── scripts/
 └── systemd/
 ```
+=======
+# waveshare-can-bridge
+>>>>>>> e640a0a0940cd83bbc20ada3d241f10f394a7d36
