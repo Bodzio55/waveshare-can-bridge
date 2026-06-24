@@ -58,15 +58,18 @@ void map_channel_node(
     ChannelConfig& channel_out
 )
 {
+    const bool has_port = channel_node["port"] && channel_node["port"].IsScalar();
+    const bool has_tcp_port = channel_node["tcp_port"] && channel_node["tcp_port"].IsScalar();
+
     assign_if_present(channel_node, "interface", channel_out.can_interface);
     assign_if_present(channel_node, "port", channel_out.tcp_port);
     assign_if_present(channel_node, "heartbeat", channel_out.heartbeat_enabled);
 
-    if (!channel_node["port"]) {
+    if (!has_port) {
         assign_if_present(channel_node, "tcp_port", channel_out.tcp_port);
     }
 
-    if (channel_out.tcp_port == 0) {
+    if (!has_port && !has_tcp_port && channel_out.tcp_port == 0) {
         channel_out.tcp_port = fallback_port;
     }
 

@@ -31,7 +31,7 @@ public:
         ChannelSessionConfig config,
         WsProtocol& protocol,
         TcpClient& tcp_client,
-        Logger& logger
+        const Logger& logger
     );
 
     bool start();
@@ -50,7 +50,7 @@ private:
     ChannelSessionConfig config_ {};
     WsProtocol& protocol_;
     TcpClient& tcp_client_;
-    Logger& logger_;
+    const Logger& logger_;
     ChannelSessionState state_ {ChannelSessionState::Stopped};
 };
 

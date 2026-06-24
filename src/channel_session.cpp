@@ -9,7 +9,7 @@ ChannelSession::ChannelSession(
     ChannelSessionConfig config,
     WsProtocol& protocol,
     TcpClient& tcp_client,
-    Logger& logger
+    const Logger& logger
 )
     : config_(std::move(config))
     , protocol_(protocol)

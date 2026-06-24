@@ -4,7 +4,7 @@
 
 namespace wsbridge {
 
-BridgeManager::BridgeManager(BridgeConfig config, WsProtocol& protocol, Logger& logger)
+BridgeManager::BridgeManager(BridgeConfig config, WsProtocol& protocol, const Logger& logger)
     : config_(std::move(config))
     , protocol_(protocol)
     , logger_(logger)

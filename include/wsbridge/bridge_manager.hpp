@@ -10,7 +10,9 @@ namespace wsbridge {
 
 class BridgeManager {
 public:
-    BridgeManager(BridgeConfig config, WsProtocol& protocol, Logger& logger);
+BridgeManager(BridgeConfig config,
+    WsProtocol& protocol,
+    const Logger& logger);
 
     bool start();
     void stop();
@@ -21,7 +23,7 @@ public:
 private:
     BridgeConfig config_ {};
     WsProtocol& protocol_;
-    Logger& logger_;
+    const Logger& logger_;
     TcpClient tcp_client_channel1_ {};
     TcpClient tcp_client_channel2_ {};
     ChannelSession channel1_;
