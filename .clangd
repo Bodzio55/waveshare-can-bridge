@@ -1,0 +1,17 @@
+CompileFlags:
+  CompilationDatabase: build/debug
+  Add:
+    - -std=c++20
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+    - -Wshadow
+Diagnostics:
+  ClangTidy:
+    Add: [performance-*, bugprone-*, readability-*]
+    Remove: [readability-identifier-length]
+  UnusedIncludes: Strict
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes

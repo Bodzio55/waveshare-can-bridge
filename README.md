@@ -73,9 +73,9 @@ The project starts from data contracts and module interfaces, not from applicati
 ## Build
 
 ```bash
-cmake -S . -B build
-cmake --build build
-ctest --test-dir build --output-on-failure
+cmake --preset debug
+cmake --build --preset debug
+ctest --preset debug
 ```
 
 Dependency: `yaml-cpp` (used by `ConfigParser`).
@@ -83,7 +83,7 @@ Dependency: `yaml-cpp` (used by `ConfigParser`).
 ## Run
 
 ```bash
-./wsbridge --config config/example.yaml
+./build/debug/wsbridge --config config/example.yaml
 ```
 
 CLI options:
@@ -91,11 +91,38 @@ CLI options:
 - `--config <path>` load YAML configuration file
 - `--help` show usage
 
+## Developer Environment (Cursor/VSCode)
+
+Project contains ready-to-use development setup:
+
+- `.vscode/settings.json` for CMake Presets + `clangd`.
+- `.vscode/tasks.json` for one-click configure/build/test/run.
+- `.vscode/launch.json` for debugging `wsbridge` with `config/example.yaml`.
+- `.clangd` for diagnostics and clang-tidy profile.
+- `CMakePresets.json` for consistent Debug/Release builds.
+
+Main tasks:
+
+- `cmake: build (debug)`
+- `ctest: run (debug)`
+- `build + test (debug)`
+- `run: wsbridge (example config)`
+
+## CAN Helper Scripts
+
+Scripts are in `scripts/`:
+
+- `./scripts/vcan-up.sh` - create and bring up `vcan0` and `vcan1`
+- `./scripts/vcan-down.sh` - remove `vcan0` and `vcan1`
+- `./scripts/can-dump.sh vcan0` - start `candump`
+- `./scripts/can-send.sh vcan0 123#1122334455667788` - send sample frame
+
 ## Linux Environment
 
 Setup checklist for Linux build/runtime:
 
 - `docs/linux-setup.md`
+- `docs/implementation-roadmap.md`
 
 ## Repository Layout
 
